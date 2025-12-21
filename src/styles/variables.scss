@@ -1,0 +1,26 @@
+// Variables and Mixins
+$primary-bg: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+$glass-bg: rgba(30, 41, 59, 0.4);
+$glass-border: 1px solid rgba(255, 255, 255, 0.1);
+$text-primary: #e2e8f0;
+$text-secondary: #94a3b8;
+
+// Liquid Glass Mixin
+@mixin liquid-glass {
+  background: rgba(30, 41, 59, 0.4);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 
+    0 8px 32px rgba(0, 0, 0, 0.3),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  border-radius: 16px;
+}
+
+@mixin glass-morphism {
+  background: rgba(30, 41, 59, 0.5);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(148, 163, 184, 0.1);
+  border-radius: 12px;
+}

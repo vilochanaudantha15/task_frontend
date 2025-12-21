@@ -1,0 +1,293 @@
+@import '../styles/variables.scss';
+
+.branch-category-page {
+  margin-left: 250px;
+  margin-top: 70px;
+  padding: 2rem;
+  min-height: calc(100vh - 70px);
+  
+  .page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2rem;
+    
+    .header-left {
+      h1 {
+        font-size: 2rem;
+        font-weight: 700;
+        margin-bottom: 0.5rem;
+        background: linear-gradient(135deg, #f1f5f9 0%, #cbd5e1 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+      }
+      
+      .subtitle {
+        color: #94a3b8;
+        font-size: 1rem;
+      }
+    }
+    
+    .header-actions {
+      display: flex;
+      gap: 1rem;
+      
+      .search-box {
+        position: relative;
+        
+        .search-input {
+          padding: 0.75rem 1rem 0.75rem 2.5rem;
+          background: rgba(30, 41, 59, 0.6);
+          border: 1px solid rgba(148, 163, 184, 0.2);
+          border-radius: 10px;
+          color: #f1f5f9;
+          width: 250px;
+          
+          &:focus {
+            outline: none;
+            border-color: rgba(56, 189, 248, 0.5);
+          }
+        }
+        
+        .search-icon {
+          position: absolute;
+          left: 0.75rem;
+          top: 50%;
+          transform: translateY(-50%);
+          color: #94a3b8;
+        }
+      }
+      
+      .btn-primary {
+        @include glass-morphism;
+        padding: 0.75rem 1.5rem;
+        border: none;
+        background: linear-gradient(135deg, #3b82f6 0%, #8b5cf6 100%);
+        color: white;
+        font-weight: 500;
+        cursor: pointer;
+        border-radius: 10px;
+        transition: all 0.3s ease;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        
+        &:hover {
+          transform: translateY(-2px);
+          box-shadow: 0 10px 25px rgba(59, 130, 246, 0.3);
+        }
+      }
+    }
+  }
+  
+  .category-overview {
+    @include liquid-glass;
+    padding: 1.5rem;
+    margin-bottom: 2rem;
+    
+    .overview-stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1.5rem;
+      
+      .stat-card {
+        text-align: center;
+        
+        .stat-value {
+          font-size: 2rem;
+          font-weight: 700;
+          color: #f1f5f9;
+          margin-bottom: 0.25rem;
+        }
+        
+        .stat-label {
+          color: #94a3b8;
+          font-size: 0.9rem;
+        }
+      }
+    }
+  }
+  
+  .items-list {
+    @include liquid-glass;
+    padding: 1.5rem;
+    
+    .list-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1.5rem;
+      
+      h2 {
+        font-size: 1.5rem;
+        font-weight: 600;
+        color: #f1f5f9;
+      }
+      
+      .list-actions {
+        display: flex;
+        gap: 0.75rem;
+        
+        .filter-btn, .export-btn {
+          @include glass-morphism;
+          padding: 0.5rem 1rem;
+          border: none;
+          color: #cbd5e1;
+          font-weight: 500;
+          cursor: pointer;
+          border-radius: 8px;
+          display: flex;
+          align-items: center;
+          gap: 0.5rem;
+          transition: all 0.3s ease;
+          
+          &:hover {
+            background: rgba(30, 41, 59, 0.8);
+            color: #f1f5f9;
+          }
+        }
+      }
+    }
+    
+    .items-table {
+      width: 100%;
+      border-collapse: collapse;
+      
+      thead {
+        th {
+          padding: 1rem;
+          text-align: left;
+          color: #94a3b8;
+          font-weight: 600;
+          font-size: 0.9rem;
+          border-bottom: 1px solid rgba(148, 163, 184, 0.2);
+        }
+      }
+      
+      tbody {
+        tr {
+          border-bottom: 1px solid rgba(148, 163, 184, 0.1);
+          transition: all 0.3s ease;
+          
+          &:hover {
+            background: rgba(30, 41, 59, 0.4);
+          }
+          
+          &:last-child {
+            border-bottom: none;
+          }
+          
+          td {
+            padding: 1rem;
+            color: #cbd5e1;
+            
+            .item-name {
+              font-weight: 500;
+              color: #f1f5f9;
+            }
+            
+            .item-description {
+              font-size: 0.85rem;
+              color: #94a3b8;
+              margin-top: 0.25rem;
+            }
+            
+            .condition-badge {
+              display: inline-flex;
+              align-items: center;
+              gap: 0.25rem;
+              padding: 0.25rem 0.75rem;
+              border-radius: 20px;
+              font-size: 0.85rem;
+              font-weight: 500;
+              
+              &.new {
+                background: rgba(16, 185, 129, 0.2);
+                color: #10b981;
+              }
+              
+              &.like-new {
+                background: rgba(59, 130, 246, 0.2);
+                color: #3b82f6;
+              }
+              
+              &.good {
+                background: rgba(139, 92, 246, 0.2);
+                color: #8b5cf6;
+              }
+              
+              &.fair {
+                background: rgba(245, 158, 11, 0.2);
+                color: #f59e0b;
+              }
+              
+              &.poor {
+                background: rgba(239, 68, 68, 0.2);
+                color: #ef4444;
+              }
+            }
+            
+            .quantity-cell {
+              .quantity-value {
+                font-weight: 600;
+                color: #f1f5f9;
+              }
+              
+              .quantity-status {
+                font-size: 0.8rem;
+                color: #94a3b8;
+                margin-top: 0.25rem;
+              }
+              
+              &.low-stock {
+                .quantity-value {
+                  color: #f59e0b;
+                }
+                
+                .quantity-status {
+                  color: #f59e0b;
+                }
+              }
+              
+              &.critical-stock {
+                .quantity-value {
+                  color: #ef4444;
+                }
+                
+                .quantity-status {
+                  color: #ef4444;
+                }
+              }
+            }
+            
+            .action-buttons {
+              display: flex;
+              gap: 0.5rem;
+              
+              .btn-icon {
+                width: 32px;
+                height: 32px;
+                border-radius: 8px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                background: rgba(30, 41, 59, 0.6);
+                border: 1px solid rgba(148, 163, 184, 0.1);
+                color: #cbd5e1;
+                cursor: pointer;
+                transition: all 0.3s ease;
+                
+                &:hover {
+                  background: rgba(56, 189, 248, 0.2);
+                  color: #38bdf8;
+                  border-color: rgba(56, 189, 248, 0.3);
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
