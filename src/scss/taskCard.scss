@@ -1,0 +1,239 @@
+.task-card {
+  background: white;
+  border-radius: 15px;
+  padding: 20px;
+  margin-bottom: 15px;
+  border-left: 5px solid;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+  transition: all 0.3s ease;
+  cursor: grab;
+  
+  &:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+  }
+  
+  &:active {
+    cursor: grabbing;
+  }
+  
+  .task-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+    
+    .task-priority {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      
+      .priority-dot {
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+      }
+      
+      .priority-text {
+        font-size: 0.85rem;
+        font-weight: 600;
+        text-transform: uppercase;
+      }
+    }
+    
+    .task-actions {
+      display: flex;
+      gap: 8px;
+      
+      .btn-icon {
+        background: none;
+        border: none;
+        padding: 8px;
+        border-radius: 8px;
+        cursor: pointer;
+        color: #94a3b8;
+        transition: all 0.3s ease;
+        
+        &:hover {
+          background: #f1f5f9;
+          color: #4F46E5;
+        }
+      }
+    }
+  }
+  
+  .task-content {
+    margin-bottom: 20px;
+    
+    .task-title {
+      margin: 0 0 10px;
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: #1e293b;
+    }
+    
+    .task-description {
+      margin: 0;
+      color: #64748b;
+      font-size: 0.95rem;
+      line-height: 1.5;
+    }
+  }
+  
+  .task-meta {
+    .meta-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+      color: #64748b;
+      
+      &:last-child {
+        margin-bottom: 0;
+      }
+      
+      svg {
+        flex-shrink: 0;
+        color: #94a3b8;
+      }
+      
+      .assignee {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        
+        .assignee-avatar {
+          width: 30px;
+          height: 30px;
+          border-radius: 50%;
+          background: linear-gradient(135deg, #4F46E5 0%, #7C3AED 100%);
+          color: white;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          font-size: 0.8rem;
+          font-weight: 600;
+        }
+        
+        span {
+          font-size: 0.95rem;
+        }
+      }
+      
+      .deadline-info {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        
+        .deadline-overdue {
+          color: #EF4444;
+          font-weight: 600;
+          font-size: 0.85rem;
+        }
+        
+        .deadline-urgent {
+          color: #F59E0B;
+          font-weight: 600;
+          font-size: 0.85rem;
+        }
+        
+        .deadline-normal {
+          color: #10B981;
+          font-weight: 600;
+          font-size: 0.85rem;
+        }
+      }
+    }
+  }
+  
+  .task-footer {
+    margin-top: 15px;
+    padding-top: 15px;
+    border-top: 1px solid #e2e8f0;
+    
+    .status-buttons {
+      display: flex;
+      gap: 8px;
+      
+      .status-btn {
+        flex: 1;
+        padding: 8px;
+        border: none;
+        border-radius: 8px;
+        cursor: pointer;
+        font-size: 0.85rem;
+        font-weight: 500;
+        transition: all 0.3s ease;
+        background: #f1f5f9;
+        color: #64748b;
+        
+        &.active {
+          background: #4F46E5;
+          color: white;
+        }
+        
+        &:hover:not(.active) {
+          background: #e2e8f0;
+        }
+      }
+    }
+  }
+  
+  .task-edit-form {
+    margin-top: 20px;
+    padding-top: 20px;
+    border-top: 1px solid #e2e8f0;
+    
+    input, textarea, select {
+      width: 100%;
+      padding: 10px;
+      margin-bottom: 10px;
+      border: 2px solid #e2e8f0;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      
+      &:focus {
+        outline: none;
+        border-color: #4F46E5;
+      }
+    }
+    
+    textarea {
+      min-height: 80px;
+      resize: vertical;
+    }
+    
+    .edit-actions {
+      display: flex;
+      gap: 10px;
+      
+      button {
+        flex: 1;
+        padding: 10px;
+        border: none;
+        border-radius: 8px;
+        cursor: pointer;
+        font-weight: 500;
+        transition: all 0.3s ease;
+        
+        &:first-child {
+          background: #4F46E5;
+          color: white;
+          
+          &:hover {
+            background: #4338CA;
+          }
+        }
+        
+        &:last-child {
+          background: #f1f5f9;
+          color: #64748b;
+          
+          &:hover {
+            background: #e2e8f0;
+          }
+        }
+      }
+    }
+  }
+}

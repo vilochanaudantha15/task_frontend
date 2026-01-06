@@ -1,0 +1,570 @@
+// src/scss/employeeList.scss
+@import '../styles/variables.scss';
+
+.employee-management {
+  padding: 2rem;
+  background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+  min-height: 100vh;
+}
+
+// Loading State
+.loading-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 400px;
+  gap: 1.5rem;
+
+  .loading-spinner {
+    width: 50px;
+    height: 50px;
+    border: 4px solid $light-gray;
+    border-top-color: $primary-blue;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+  }
+
+  p {
+    color: $text-secondary;
+    font-size: 1.1rem;
+  }
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+// Dashboard Header
+.dashboard-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 2rem;
+
+  .header-left {
+    h1 {
+      font-size: 2.5rem;
+      font-weight: 700;
+      background: linear-gradient(135deg, $primary-blue, $primary-purple);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 0.5rem;
+    }
+
+    .subtitle {
+      color: $text-secondary;
+      font-size: 1.1rem;
+    }
+  }
+
+  .header-right {
+    .stats-card {
+      background: white;
+      padding: 1.5rem;
+      border-radius: 20px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+      display: flex;
+      gap: 2rem;
+
+      .stat-item {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        
+        .stat-label {
+          color: $text-secondary;
+          font-size: 0.9rem;
+          margin-bottom: 0.5rem;
+        }
+
+        .stat-value {
+          font-size: 2rem;
+          font-weight: 700;
+          color: $primary-blue;
+        }
+      }
+    }
+  }
+}
+
+// Controls Section
+.controls-section {
+  background: white;
+  padding: 1.5rem;
+  border-radius: 20px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+  margin-bottom: 2rem;
+
+  .search-bar {
+    display: flex;
+    align-items: center;
+    background: $light-gray;
+    border-radius: 12px;
+    padding: 0.8rem 1.2rem;
+    margin-bottom: 1.5rem;
+
+    svg {
+      color: $text-secondary;
+      margin-right: 1rem;
+    }
+
+    input {
+      flex: 1;
+      border: none;
+      background: none;
+      font-size: 1rem;
+      color: $text-primary;
+
+      &::placeholder {
+        color: $text-light;
+      }
+
+      &:focus {
+        outline: none;
+      }
+    }
+  }
+
+  .filter-controls {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+
+    .filter-group {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: $light-gray;
+      padding: 0.6rem 1rem;
+      border-radius: 10px;
+
+      svg {
+        color: $text-secondary;
+      }
+    }
+
+    .filter-select {
+      border: none;
+      background: none;
+      color: $text-primary;
+      font-size: 0.95rem;
+      cursor: pointer;
+
+      &:focus {
+        outline: none;
+      }
+    }
+
+    .btn-primary, .btn-secondary {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.8rem 1.5rem;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      border: none;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, $primary-blue, $primary-purple);
+      color: white;
+
+      &:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 20px rgba(59, 130, 246, 0.4);
+      }
+    }
+
+    .btn-secondary {
+      background: $light-gray;
+      color: $text-primary;
+
+      &:hover {
+        background: darken($light-gray, 5%);
+      }
+    }
+  }
+}
+
+// Empty State
+.empty-state {
+  text-align: center;
+  padding: 4rem 2rem;
+  background: white;
+  border-radius: 20px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+
+  .empty-icon {
+    width: 100px;
+    height: 100px;
+    background: linear-gradient(135deg, $light-blue, $light-purple);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 2rem;
+
+    svg {
+      color: white;
+    }
+  }
+
+  h3 {
+    font-size: 1.8rem;
+    color: $text-primary;
+    margin-bottom: 0.5rem;
+  }
+
+  p {
+    color: $text-secondary;
+    margin-bottom: 1.5rem;
+  }
+
+  .btn-primary {
+    background: linear-gradient(135deg, $primary-blue, $primary-purple);
+    color: white;
+    border: none;
+    padding: 1rem 2rem;
+    border-radius: 10px;
+    font-weight: 600;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin: 0 auto;
+
+    &:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(59, 130, 246, 0.4);
+    }
+  }
+}
+
+// Employee Grid
+.employee-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+// Employee Card
+.employee-card {
+  background: white;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+  transition: all 0.3s ease;
+
+  &:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+  }
+
+  .card-header {
+    padding: 1.5rem;
+    background: linear-gradient(135deg, $primary-blue, $primary-purple);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    .employee-avatar {
+      position: relative;
+      
+      .avatar-initials {
+        width: 50px;
+        height: 50px;
+        background: rgba(255, 255, 255, 0.2);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.5rem;
+        font-weight: 600;
+        color: white;
+      }
+
+      .manager-badge {
+        position: absolute;
+        bottom: -5px;
+        right: -5px;
+        background: $accent-gold;
+        border-radius: 50%;
+        width: 24px;
+        height: 24px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        border: 2px solid white;
+      }
+    }
+
+    .employee-info {
+      flex: 1;
+      margin-left: 1rem;
+
+      h3 {
+        color: white;
+        font-size: 1.3rem;
+        margin-bottom: 0.25rem;
+      }
+
+      .employee-id {
+        color: rgba(255, 255, 255, 0.8);
+        font-size: 0.9rem;
+      }
+    }
+
+    .more-btn {
+      background: rgba(255, 255, 255, 0.2);
+      border: none;
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      cursor: pointer;
+      transition: all 0.3s ease;
+
+      &:hover {
+        background: rgba(255, 255, 255, 0.3);
+      }
+    }
+  }
+
+  .card-content {
+    padding: 1.5rem;
+
+    .contact-info {
+      display: flex;
+      flex-direction: column;
+      gap: 0.8rem;
+      margin-bottom: 1.5rem;
+
+      .contact-item {
+        display: flex;
+        align-items: center;
+        gap: 0.8rem;
+        color: $text-secondary;
+
+        svg {
+          opacity: 0.7;
+        }
+
+        span {
+          font-size: 0.95rem;
+        }
+      }
+    }
+
+    .details-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1rem;
+
+      .detail-item {
+        .detail-label {
+          display: block;
+          font-size: 0.8rem;
+          color: $text-light;
+          margin-bottom: 0.3rem;
+        }
+
+        .detail-value {
+          font-size: 0.95rem;
+          font-weight: 500;
+          color: $text-primary;
+        }
+
+        .type-badge {
+          display: inline-block;
+          padding: 0.3rem 0.8rem;
+          border-radius: 20px;
+          color: white;
+          font-size: 0.8rem;
+          font-weight: 600;
+        }
+      }
+    }
+  }
+
+  .card-actions {
+    padding: 1rem 1.5rem;
+    border-top: 1px solid $light-gray;
+    display: flex;
+    gap: 0.8rem;
+
+    .action-btn {
+      flex: 1;
+      padding: 0.8rem;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      border: none;
+    }
+
+    .view-btn {
+      background: $light-blue;
+      color: $primary-blue;
+
+      &:hover {
+        background: darken($light-blue, 5%);
+      }
+    }
+
+    .message-btn {
+      background: $light-gray;
+      color: $text-primary;
+
+      &:hover {
+        background: darken($light-gray, 5%);
+      }
+    }
+  }
+}
+
+// Pagination
+.pagination {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 1rem;
+  margin: 2rem 0;
+
+  .pagination-btn {
+    padding: 0.8rem 1.5rem;
+    border-radius: 10px;
+    border: 2px solid $light-gray;
+    background: white;
+    color: $text-primary;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+
+    &:hover:not(:disabled) {
+      background: $light-blue;
+      border-color: $primary-blue;
+    }
+
+    &:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+  }
+
+  .page-numbers {
+    display: flex;
+    gap: 0.5rem;
+
+    .page-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      border: 2px solid $light-gray;
+      background: white;
+      color: $text-primary;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+
+      &:hover {
+        background: $light-gray;
+      }
+
+      &.active {
+        background: linear-gradient(135deg, $primary-blue, $primary-purple);
+        color: white;
+        border-color: transparent;
+      }
+    }
+  }
+}
+
+// Summary Footer
+.summary-footer {
+  text-align: center;
+  padding: 1.5rem;
+  color: $text-secondary;
+  font-size: 0.95rem;
+  border-top: 1px solid $light-gray;
+  background: white;
+  border-radius: 0 0 20px 20px;
+}
+
+// Responsive Design
+@media (max-width: 1200px) {
+  .employee-grid {
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  }
+}
+
+@media (max-width: 768px) {
+  .employee-management {
+    padding: 1rem;
+  }
+
+  .dashboard-header {
+    flex-direction: column;
+    gap: 1.5rem;
+
+    .header-right .stats-card {
+      width: 100%;
+      justify-content: space-around;
+    }
+  }
+
+  .controls-section .filter-controls {
+    flex-wrap: wrap;
+    
+    .btn-primary, .btn-secondary {
+      flex: 1;
+      justify-content: center;
+    }
+  }
+
+  .employee-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .pagination {
+    flex-direction: column;
+    gap: 1rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .dashboard-header .header-left h1 {
+    font-size: 2rem;
+  }
+
+  .controls-section {
+    padding: 1rem;
+  }
+
+  .employee-card {
+    .card-header {
+      flex-direction: column;
+      text-align: center;
+      gap: 1rem;
+
+      .employee-info {
+        margin-left: 0;
+      }
+    }
+
+    .card-actions {
+      flex-direction: column;
+    }
+  }
+}

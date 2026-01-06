@@ -9,10 +9,10 @@ import {
   FiLogIn,
   FiLoader
 } from 'react-icons/fi';
-import '../../scss/login.scss'; // Import the CSS file
+import '../../scss/login.scss';
 
-// Relative API base — works on localhost AND your server
-const API_BASE = '/api';
+// API Configuration
+const API_BASE_URL = "http://localhost:3000/api"; // Only /api as requested
 
 const Login = ({ setUser }) => {
   const navigate = useNavigate();
@@ -57,6 +57,59 @@ const Login = ({ setUser }) => {
     return Object.keys(newErrors).length === 0;
   };
 
+  const handleLoginSuccess = (data) => {
+    // Save token to localStorage (for API calls)
+    if (data.token) {
+      localStorage.setItem('token', data.token);
+      sessionStorage.setItem('authToken', data.token);
+    }
+    
+    // Save user info to both storages
+    if (data.user) {
+      const userData = JSON.stringify(data.user);
+      localStorage.setItem('user', userData);
+      sessionStorage.setItem('userData', userData);
+      
+      // Update app state
+      if (setUser) {
+        setUser(data.user);
+      }
+      
+      // Show success message
+      toast.success('Login successful!', {
+        position: "top-center",
+        autoClose: 2000,
+      });
+      
+      // Redirect to dashboard after a short delay
+      setTimeout(() => {
+        navigate('/dashboard');
+      }, 1000);
+    }
+  };
+
+  const performLogin = async (credentials) => {
+    try {
+      const response = await fetch(`${API_BASE_URL}/auth/login`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(credentials),
+      });
+
+      const data = await response.json();
+
+      if (!response.ok) {
+        throw new Error(data.message || 'Login failed');
+      }
+
+      return { success: true, data };
+    } catch (error) {
+      return { success: false, error: error.message || 'Login failed' };
+    }
+  };
+
   const handleSubmit = async (e) => {
     e.preventDefault();
     
@@ -67,65 +120,26 @@ const Login = ({ setUser }) => {
     setLoading(true);
     setErrors({});
 
-    try {
-      const response = await fetch(`${API_BASE}/auth/login`, {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify({
-          email: formData.email,
-          password: formData.password
-        }),
-      });
+    const result = await performLogin({
+      email: formData.email,
+      password: formData.password
+    });
 
-      const data = await response.json();
+    setLoading(false);
 
-      if (!response.ok) {
-        throw new Error(data.message || 'Login failed');
-      }
-
-      // Save token to localStorage (for API calls)
-      localStorage.setItem('token', data.token);
-      
-      // Save token to sessionStorage (for app state)
-      sessionStorage.setItem('authToken', data.token);
-      
-      // Save user info to both storages
-      if (data.user) {
-        const userData = JSON.stringify(data.user);
-        localStorage.setItem('user', userData);
-        sessionStorage.setItem('userData', userData);
-        
-        // Update app state
-        if (setUser) {
-          setUser(data.user);
-        }
-        
-        // Show success message
-        toast.success('Login successful!', {
-          position: "top-center",
-          autoClose: 2000,
-        });
-        
-        // Redirect to dashboard after a short delay
-        setTimeout(() => {
-          navigate('/dashboard');
-        }, 1000);
-      }
-    } catch (error) {
-      console.error('Login error:', error);
+    if (result.success) {
+      handleLoginSuccess(result.data);
+    } else {
+      console.error('Login error:', result.error);
       
       // Show error message
-      toast.error(error.message || 'Login failed. Please try again.', {
+      toast.error(result.error || 'Login failed. Please try again.', {
         position: "top-center",
         autoClose: 3000,
       });
       
       // Set error for form
-      setErrors({ submit: error.message });
-    } finally {
-      setLoading(false);
+      setErrors({ submit: result.error });
     }
   };
 
@@ -136,59 +150,22 @@ const Login = ({ setUser }) => {
     });
     
     setLoading(true);
-    
-    try {
-      // Try demo credentials
-      const response = await fetch(`${API_BASE}/auth/login`, {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify({
-          email: 'admin@example.com',
-          password: 'password123'
-        }),
-      });
 
-      const data = await response.json();
+    const result = await performLogin({
+      email: 'admin@example.com',
+      password: 'password123'
+    });
 
-      if (response.ok) {
-        // Save tokens
-        localStorage.setItem('token', data.token);
-        sessionStorage.setItem('authToken', data.token);
-        
-        if (data.user) {
-          const userData = JSON.stringify(data.user);
-          localStorage.setItem('user', userData);
-          sessionStorage.setItem('userData', userData);
-          
-          if (setUser) {
-            setUser(data.user);
-          }
-        }
-        
-        toast.success('Demo login successful!', {
-          position: "top-center",
-          autoClose: 2000,
-        });
-        
-        setTimeout(() => {
-          navigate('/dashboard');
-        }, 1000);
-      } else {
-        // If demo credentials don't work, show registration info
-        toast.info('Demo account not found. Please register first.', {
-          position: "top-center",
-          autoClose: 4000,
-        });
-      }
-    } catch (error) {
-      toast.error('Server not responding. Please check backend.', {
+    setLoading(false);
+
+    if (result.success) {
+      handleLoginSuccess(result.data);
+    } else {
+      // If demo credentials don't work, show registration info
+      toast.info('Demo account not found. Please register first.', {
         position: "top-center",
-        autoClose: 3000,
+        autoClose: 4000,
       });
-    } finally {
-      setLoading(false);
     }
   };
 

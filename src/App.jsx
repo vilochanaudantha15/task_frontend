@@ -1,176 +1,163 @@
-import React, { Suspense, lazy, useEffect, useState } from "react";
-import { BrowserRouter as Router, Routes, Route, Navigate } from "react-router-dom";
-import { ToastContainer } from "react-toastify";
-import "react-toastify/dist/ReactToastify.css";
+import React, { useState, useEffect } from 'react';
+import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
+import { ToastContainer } from 'react-toastify';
+import 'react-toastify/dist/ReactToastify.css';
+import './App.scss';
 
-import Header from "./components/NavBar";
-import Menubar from "./components/Menubar.jsx";
+// Components
+import Navbar from './components/layout/Navbar';
+import Sidebar from './components/layout/Sidebar';
 
-/* =========================
-   LAZY LOADED PAGES
-========================= */
-const Login = lazy(() => import("./pages/Login/Login"));
-const SignUp = lazy(() => import("./pages/Register/Register"));
-const LandingPage = lazy(() => import("./pages/Landing/Landing"));
-const ProfileCard = lazy(() => import("./components/profile/Profile"));
+// Pages
+import Login from './pages/Login/Login';
+import Dashboard from './pages/Dashboard';
+import EmployeeList from './pages/EmployeeList';
+import SignUp from './pages/Register/Register';
 
-const Dashboard = lazy(() => import("./components/Dashboard"));
-const Branches = lazy(() => import("./components/Branches"));
-const Category = lazy(() => import("./components/Category"));
-const BranchCategory = lazy(() => import("./components/BranchCategory"));
-const AddInventory = lazy(() => import("./components/AddInventory"));
-const ItemView = lazy(() => import("./components/ItemView"));
-const ItemEdit = lazy(() => import("./components/ItemEdit"));
 
-/* =========================
-   PROTECTED ROUTE
-========================= */
-const ProtectedRoute = ({ element }) => {
-  const authToken = sessionStorage.getItem("authToken");
-  return authToken ? element : <Navigate to="/login" replace />;
+
+
+// Protected Route Wrapper Component
+const ProtectedRoute = ({ children, user, onLogout, toggleSidebar, isSidebarCollapsed }) => {
+  return (
+    <div className="app-layout">
+      <Navbar 
+        user={user} 
+        onLogout={onLogout}
+        toggleSidebar={toggleSidebar}
+        isSidebarCollapsed={isSidebarCollapsed}
+      />
+      <div className="main-content-wrapper">
+        <Sidebar 
+          isCollapsed={isSidebarCollapsed}
+          user={user}
+        />
+        <main className={`main-content ${isSidebarCollapsed ? 'sidebar-collapsed' : ''}`}>
+          {children}
+        </main>
+      </div>
+    </div>
+  );
 };
 
-/* =========================
-   APP
-========================= */
-const App = () => {
+function App() {
+  const [isAuthenticated, setIsAuthenticated] = useState(false);
   const [user, setUser] = useState(null);
+  const [isSidebarCollapsed, setIsSidebarCollapsed] = useState(false);
 
-  // Restore user on refresh
   useEffect(() => {
-    const storedUser = sessionStorage.getItem("userData");
-    if (storedUser) {
-      setUser(JSON.parse(storedUser));
+    // Check if user is logged in
+    const token = sessionStorage.getItem('authToken');
+    const userData = sessionStorage.getItem('userData');
+    
+    if (token && userData) {
+      setIsAuthenticated(true);
+      setUser(JSON.parse(userData));
     }
   }, []);
 
+  const handleLogout = () => {
+    localStorage.clear();
+    sessionStorage.clear();
+    setIsAuthenticated(false);
+    setUser(null);
+  };
+
+  const toggleSidebar = () => {
+    setIsSidebarCollapsed(!isSidebarCollapsed);
+  };
+
   return (
     <Router>
-
-      {/* Show Header & Menu ONLY after login */}
-      {user && <Header />}
-      {user && <Menubar />}
-
-      <Suspense
-        fallback={
-          <div
-            style={{
-              display: "flex",
-              justifyContent: "center",
-              alignItems: "center",
-              height: "100vh",
-              background: "linear-gradient(135deg, #0f172a 0%, #1e293b 100%)",
-            }}
-          >
-            <div
-              style={{
-                width: "50px",
-                height: "50px",
-                border: "3px solid rgba(255,255,255,0.3)",
-                borderTopColor: "#38bdf8",
-                borderRadius: "50%",
-                animation: "spin 1s linear infinite",
-              }}
-            />
-            <style>{`
-              @keyframes spin {
-                0% { transform: rotate(0deg); }
-                100% { transform: rotate(360deg); }
-              }
-            `}</style>
-          </div>
-        }
-      >
+      <div className="App">
+        <ToastContainer 
+          position="top-center"
+          autoClose={3000}
+          hideProgressBar={false}
+          newestOnTop={false}
+          closeOnClick
+          rtl={false}
+          pauseOnFocusLoss
+          draggable
+          pauseOnHover
+        />
         <Routes>
+          {/* Public Routes */}
+          <Route path="/login" element={
+            !isAuthenticated ? (
+              <Login setUser={setUser} setIsAuthenticated={setIsAuthenticated} />
+            ) : (
+              <Navigate to="/dashboard" replace />
+            )
+          } />
+          
+          {/* Protected Routes */}
+          <Route path="/dashboard" element={
+            isAuthenticated ? (
+              <ProtectedRoute 
+                user={user} 
+                onLogout={handleLogout}
+                toggleSidebar={toggleSidebar}
+                isSidebarCollapsed={isSidebarCollapsed}
+              >
+                <Dashboard user={user} />
+              </ProtectedRoute>
 
-          {/* ===== PUBLIC ===== */}
-          <Route path="/" element={<LandingPage />} />
+              
+            ) : (
+              <Navigate to="/login" replace />
+            )
+          } />
 
-          <Route
-            path="/login"
-            element={
-              user ? (
-                <Navigate to="/dashboard" replace />
-              ) : (
-                <Login setUser={setUser} />
-              )
-            }
-          />
+           <Route path="/employees" element={
+            isAuthenticated ? (
+              <ProtectedRoute 
+                user={user} 
+                onLogout={handleLogout}
+                toggleSidebar={toggleSidebar}
+                isSidebarCollapsed={isSidebarCollapsed}
+              >
+                <EmployeeList user={user} />
+              </ProtectedRoute>
 
-          <Route
-            path="/signup"
-            element={
-              user ? <Navigate to="/dashboard" replace /> : <SignUp />
-            }
-          />
+              
+            ) : (
+              <Navigate to="/login" replace />
+            )
+          } />
 
-          {/* ===== DASHBOARD ===== */}
-          <Route
-            path="/dashboard"
-            element={<ProtectedRoute element={<Dashboard />} />}
-          />
 
-          <Route
-            path="/inventory-dashboard"
-            element={<ProtectedRoute element={<Dashboard />} />}
-          />
+         <Route path="/register" element={
+            isAuthenticated ? (
+              <ProtectedRoute 
+                user={user} 
+                onLogout={handleLogout}
+                toggleSidebar={toggleSidebar}
+                isSidebarCollapsed={isSidebarCollapsed}
+              >
+                <SignUp user={user} />
+              </ProtectedRoute>
 
-          {/* ===== INVENTORY ===== */}
-          <Route
-            path="/branches"
-            element={<ProtectedRoute element={<Branches />} />}
-          />
-
-          <Route
-            path="/branches/:branchId/categories"
-            element={<ProtectedRoute element={<Category />} />}
-          />
-
-          <Route
-            path="/branches/:branchId/categories/:categoryId"
-            element={<ProtectedRoute element={<BranchCategory />} />}
-          />
-
-          <Route
-            path="/branches/:branchId/categories/:categoryId/add"
-            element={<ProtectedRoute element={<AddInventory />} />}
-          />
-
-          <Route
-            path="/items/:itemId"
-            element={<ProtectedRoute element={<ItemView />} />}
-          />
-
-          <Route
-            path="/items/:itemId/edit"
-            element={<ProtectedRoute element={<ItemEdit />} />}
-          />
-
-          {/* ===== PROFILE ===== */}
-          <Route
-            path="/profile"
-            element={<ProtectedRoute element={<ProfileCard />} />}
-          />
-
-          {/* ===== FALLBACK ===== */}
-          <Route
-            path="*"
-            element={
-              <Navigate to={user ? "/dashboard" : "/login"} replace />
-            }
-          />
-
+              
+            ) : (
+              <Navigate to="/login" replace />
+            )
+          } />
+          
+          
+          
+          
+         
+          
+         
+          {/* Catch-all route */}
+          <Route path="*" element={
+            <Navigate to={isAuthenticated ? "/dashboard" : "/login"} replace />
+          } />
         </Routes>
-      </Suspense>
-
-      <ToastContainer
-        position="top-center"
-        autoClose={1000}
-        hideProgressBar
-        theme="colored"
-      />
+      </div>
     </Router>
   );
-};
+}
 
 export default App;

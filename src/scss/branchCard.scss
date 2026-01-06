@@ -1,0 +1,164 @@
+.branch-card {
+  background: white;
+  border-radius: 20px;
+  padding: 25px;
+  cursor: pointer;
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+  border: 2px solid transparent;
+  position: relative;
+  overflow: hidden;
+  
+  // Using a pseudo-element for the gradient border
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, #667eea, #764ba2); // Using static colors instead of var()
+    border-radius: 20px 20px 0 0;
+  }
+  
+  // Individual branch colors - we'll set these inline in the component
+  &.head-office::before { background: linear-gradient(90deg, #4F46E5, #8B5CF6); }
+  &.dmhpp::before { background: linear-gradient(90deg, #10B981, #34D399); }
+  &.kmhpp::before { background: linear-gradient(90deg, #F59E0B, #FBBF24); }
+  &.bmhpp::before { background: linear-gradient(90deg, #EF4444, #F87171); }
+  &.memp::before { background: linear-gradient(90deg, #8B5CF6, #A78BFA); }
+  &.scalp::before { background: linear-gradient(90deg, #06B6D4, #22D3EE); }
+  &.solar::before { background: linear-gradient(90deg, #F97316, #FB923C); }
+  
+  &:hover {
+    transform: translateY(-10px) scale(1.02);
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+    
+    // Set border color on hover
+    &.head-office { border-color: #4F46E5; }
+    &.dmhpp { border-color: #10B981; }
+    &.kmhpp { border-color: #F59E0B; }
+    &.bmhpp { border-color: #EF4444; }
+    &.memp { border-color: #8B5CF6; }
+    &.scalp { border-color: #06B6D4; }
+    &.solar { border-color: #F97316; }
+    
+    .branch-arrow {
+      transform: translateX(5px);
+    }
+  }
+  
+  .branch-card-header {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 25px;
+    
+    .branch-icon {
+      width: 60px;
+      height: 60px;
+      border-radius: 15px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.8rem;
+      color: white;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+      
+      // Default color
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    }
+    
+    .branch-info {
+      flex: 1;
+      
+      h3 {
+        margin: 0;
+        font-size: 1.5rem;
+        color: #1e293b;
+        font-weight: 700;
+      }
+      
+      .branch-code {
+        color: #64748b;
+        font-size: 0.9rem;
+        font-weight: 500;
+      }
+    }
+    
+    .branch-arrow {
+      color: #94a3b8;
+      transition: transform 0.3s ease;
+      font-size: 1.2rem;
+    }
+  }
+  
+  .branch-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    margin-bottom: 20px;
+    
+    .stat-item {
+      text-align: center;
+      
+      .stat-value {
+        display: block;
+        font-size: 1.8rem;
+        font-weight: 700;
+        color: #4F46E5; // Default color
+        
+        // Branch-specific colors
+        .head-office & { color: #4F46E5; }
+        .dmhpp & { color: #10B981; }
+        .kmhpp & { color: #F59E0B; }
+        .bmhpp & { color: #EF4444; }
+        .memp & { color: #8B5CF6; }
+        .scalp & { color: #06B6D4; }
+        .solar & { color: #F97316; }
+      }
+      
+      .stat-label {
+        font-size: 0.85rem;
+        color: #64748b;
+      }
+    }
+  }
+  
+  .progress-bar {
+    height: 8px;
+    background: #e2e8f0;
+    border-radius: 4px;
+    overflow: hidden;
+    margin-bottom: 20px;
+    
+    .progress-fill {
+      height: 100%;
+      border-radius: 4px;
+      transition: width 0.6s ease;
+      background: #4F46E5; // Default color
+      
+      // Branch-specific colors will be set inline
+    }
+  }
+  
+  .branch-footer {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    
+    .status-indicator {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      display: block;
+      background: #10B981; // Default - will be set inline
+    }
+    
+    .status-text {
+      font-size: 0.9rem;
+      color: #64748b;
+      font-weight: 500;
+    }
+  }
+}

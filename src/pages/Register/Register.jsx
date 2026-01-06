@@ -43,8 +43,8 @@ const SignUpContainer = styled(Stack)({
   alignItems: 'center',
 });
 
-// Relative API base — works on localhost AND your server
-const API_BASE = '/api';
+// Only /api as requested
+const API_BASE_URL = "http://localhost:3000/api"; 
 
 export default function SignUp() {
   const [emailError, setEmailError] = React.useState(false);
@@ -122,19 +122,27 @@ export default function SignUp() {
       email: data.get('email'),
       mobile: data.get('mobile') || null,
       password: data.get('password'),
-      userType: 'user', // Default as per controller
-      isManager: 0, // Default as per controller
+      userType: 'user',
+      isManager: 0,
     };
 
     try {
-      const response = await axios.post(`${API_BASE}/users/users`, userData);
+      // Use only /api as base, with the specific endpoint
+      const response = await axios.post(`${API_BASE_URL}/users/register`, userData, {
+        headers: {
+          'Content-Type': 'application/json',
+        },
+      });
       setSuccessMessage(response.data.message || 'Sign-up successful! Please sign in.');
       event.target.reset();
       setServerError('');
     } catch (error) {
       console.error('Sign-up error:', error);
       setServerError(
-        error.response?.data?.error || 'Failed to sign up. Please check the server connection.'
+        error.response?.data?.error || 
+        error.response?.data?.message || 
+        error.response?.data?.details?.[0]?.message || 
+        'Failed to sign up. Please check the server connection.'
       );
     } finally {
       setIsLoading(false);
